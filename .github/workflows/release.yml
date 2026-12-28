@@ -68,7 +68,7 @@ jobs:
         run: md5sum --tag bcd-${{ matrix.TARGET }}.tar.gz > bcd-${{ matrix.TARGET }}.md5
 
       - name: Upload the artifact with the workflow run
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bcd-${{ matrix.TARGET }}-${{ github.ref_name }}
           path: bcd-${{ matrix.TARGET }}.*
@@ -115,7 +115,7 @@ jobs:
         run: md5 bcd-${{ matrix.TARGET }}.tar.gz > bcd-${{ matrix.TARGET }}.md5
 
       - name: Upload the artifact with the workflow run
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bcd-${{ matrix.TARGET }}-${{ github.ref_name }}
           path: bcd-${{ matrix.TARGET }}.*
