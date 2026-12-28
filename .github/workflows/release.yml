@@ -150,7 +150,7 @@ jobs:
           fetch-depth: 0
 
       - name: Download all release artifacts from the workflow
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
 
       - name: Generate a changelog
         uses: orhun/git-cliff-action@v4
