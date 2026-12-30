@@ -7,11 +7,16 @@ on:
       - "v*"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   # Check the rust formatting
   format:
     name: Rust Format Check
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -142,6 +147,8 @@ jobs:
     name: Package tag as a release
     runs-on: ubuntu-latest
     needs: [release-tag-build-linux, release-tag-build-macos]
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
