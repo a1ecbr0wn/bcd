@@ -29,6 +29,8 @@ jobs:
   format:
     name: Rust Format Check
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -47,6 +49,8 @@ jobs:
     name: CI Build - Linux
     runs-on: ubuntu-latest
     needs: format
+    permissions:
+      contents: read
     strategy:
       matrix:
         RUST: [stable]
@@ -78,6 +82,8 @@ jobs:
     name: CI Build - Macos
     runs-on: macos-latest
     needs: format
+    permissions:
+      contents: read
     strategy:
       matrix:
         RUST: [stable]
