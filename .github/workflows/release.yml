@@ -7,6 +7,9 @@ on:
       - "v*"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   # Check the rust formatting
   format:
@@ -141,6 +144,8 @@ jobs:
   release-tag-package:
     name: Package tag as a release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     needs: [release-tag-build-linux, release-tag-build-macos]
 
     steps:
