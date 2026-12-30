@@ -12,7 +12,9 @@ jobs:
   tag-release:
     name: Given the tag input value, check the value, update the version number of the application, commit, tag, push tag
     runs-on: ubuntu-latest
-
+    permissions:
+      actions: write
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7

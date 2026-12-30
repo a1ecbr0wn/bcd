@@ -15,6 +15,8 @@ jobs:
   format:
     name: Rust Format Check
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -144,10 +146,10 @@ jobs:
   release-tag-package:
     name: Package tag as a release
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     needs: [release-tag-build-linux, release-tag-build-macos]
-
+    permissions:
+          actions: read
+          contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
