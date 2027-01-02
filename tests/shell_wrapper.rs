@@ -70,7 +70,20 @@ fn run_in_shell(
     ))
 }
 
+/// Under `cross`, only the test process is emulated, so a shell on the host
+/// architecture may be unable to exec the binary (exit status 126).
+fn shell_can_exec_binary() -> bool {
+    Command::new("sh")
+        .args(["-c", "\"$0\" --version", env!("CARGO_BIN_EXE_bookmark-cd")])
+        .output()
+        .is_ok_and(|out| out.status.code() != Some(126))
+}
+
 fn assert_wrapper_behavior_for_shell(shell: &str, wrapper_rel_path: &str) {
+    if !shell_can_exec_binary() {
+        eprintln!("skipping {shell}: cannot exec a foreign-architecture binary");
+        return;
+    }
     let tmp = TempDir::new(&format!("bcd_test_{shell}"));
     let home = tmp.path().join("home");
     let space_dir = tmp.path().join("my folder");
